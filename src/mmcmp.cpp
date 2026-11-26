@@ -181,7 +181,7 @@ BOOL MMCMP_Unpack(LPCBYTE *ppMemFile, LPDWORD pdwMemLength)
 		MMCMPBLOCK blk;
 		MMCMPSUBBLOCK subblk;
 
-		if (dwMemPos >= dwMemLength - 20)
+		if (dwMemPos >= dwMemLength - 28)
 			goto err;
 		read_block(&blk, lpMemFile + dwMemPos);
 		read_subblock(&subblk, lpMemFile + dwMemPos + 20);
