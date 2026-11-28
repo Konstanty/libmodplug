@@ -131,7 +131,7 @@ BOOL CSoundFile::ReadPSM(LPCBYTE lpStream, DWORD dwMemLength)
 		UINT pan = (((iChPan & 3) == 1) || ((iChPan&3)==2)) ? 0xC0 : 0x40;
 		ChnSettings[iChPan].nPan = pan;
 	}
-	while (dwMemPos+8 < dwMemLength)
+	while (dwMemPos+12 <= dwMemLength)
 	{
 		PSMCHUNK pchunk = *(const PSMCHUNK *)(lpStream+dwMemPos);
 		swap_PSMCHUNK(&pchunk);
@@ -149,7 +149,7 @@ BOOL CSoundFile::ReadPSM(LPCBYTE lpStream, DWORD dwMemLength)
 			break;
 		// "PBOD": Pattern
 		case IFFID_PBOD:
-			if ((len >= 12) && (nPatterns < MAX_PATTERNS))
+			if ((len >= 16) && (nPatterns < MAX_PATTERNS))
 			{
 				patptrs[nPatterns++] = dwMemPos-8;
 			}
@@ -217,7 +217,7 @@ BOOL CSoundFile::ReadPSM(LPCBYTE lpStream, DWORD dwMemLength)
 	{
 		DWORD dwSongEnd = dwSongPos + 8 + READ_LE32(lpStream+dwSongPos+4);
 		dwMemPos = dwSongPos + 8 + 11; // sizeof(PSMCHUNK)+sizeof(PSMSONGHDR)
-		while (dwMemPos + 8 < dwSongEnd)
+		while (dwMemPos + 12 <= dwSongEnd)
 		{
 			PSMCHUNK pchunk = *(const PSMCHUNK *)(lpStream+dwMemPos);
 			swap_PSMCHUNK(&pchunk);
@@ -312,6 +312,7 @@ BOOL CSoundFile::ReadPSM(LPCBYTE lpStream, DWORD dwMemLength)
 				pos += 2;
 			}
 			if (row >= nRows) continue;
+			if (pos+1 >= len) break;
 
 			flags = p[pos++];
 			ch = p[pos++];
