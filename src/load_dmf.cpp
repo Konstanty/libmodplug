@@ -400,7 +400,7 @@ BOOL CSoundFile::ReadDMF(const BYTE *lpStream, DWORD dwMemLength)
 				hasSMPI = 1;
 				const DMFSMPI *pds = (DMFSMPI *)(lpStream+dwMemPos);
 				if ((pds->size >= dwMemLength) || (dwMemPos + 8 > dwMemLength - pds->size)) goto dmfexit;
-				if (pds->size >= 1)
+				if ((pds->size >= 1) && (!hasSMPD))
 				{
 					DWORD dwPos = dwMemPos + 9;
 					m_nSamples = pds->samples;

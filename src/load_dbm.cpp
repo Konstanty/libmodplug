@@ -341,6 +341,9 @@ BOOL CSoundFile::ReadDBM(const BYTE *lpStream, DWORD dwMemLength)
 		// Reading Sample Data
 		if (chunk_id == bswapLE32(DBM_ID_SMPL))
 		{
+			// Skip duplicate chunks.
+			if (m_nSamples) continue;
+
 			if (nSamples >= MAX_SAMPLES) nSamples = MAX_SAMPLES-1;
 			m_nSamples = nSamples;
 			for (UINT iSmp=1; iSmp<=nSamples; iSmp++)
