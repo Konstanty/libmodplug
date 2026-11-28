@@ -227,6 +227,17 @@ BOOL CSoundFile::Create(LPCBYTE lpStream, DWORD dwMemLength)
 		if (!pins->nSustainEnd) pins->uFlags &= ~CHN_SUSTAINLOOP;
 		if (pins->nGlobalVol > 64) pins->nGlobalVol = 64;
 	}
+	// Check envelope loop/sustain points
+	for (i=0; i<MAX_INSTRUMENTS; i++) if (Headers[i])
+	{
+		INSTRUMENTHEADER *penv = Headers[i];
+		if ((penv->nVolLoopStart >= MAX_ENVPOINTS) || (penv->nVolLoopEnd >= MAX_ENVPOINTS)) penv->dwFlags &= ~ENV_VOLLOOP;
+		if ((penv->nVolSustainBegin >= MAX_ENVPOINTS) || (penv->nVolSustainEnd >= MAX_ENVPOINTS)) penv->dwFlags &= ~ENV_VOLSUSTAIN;
+		if ((penv->nPanLoopStart >= MAX_ENVPOINTS) || (penv->nPanLoopEnd >= MAX_ENVPOINTS)) penv->dwFlags &= ~ENV_PANLOOP;
+		if ((penv->nPanSustainBegin >= MAX_ENVPOINTS) || (penv->nPanSustainEnd >= MAX_ENVPOINTS)) penv->dwFlags &= ~ENV_PANSUSTAIN;
+		if ((penv->nPitchLoopStart >= MAX_ENVPOINTS) || (penv->nPitchLoopEnd >= MAX_ENVPOINTS)) penv->dwFlags &= ~ENV_PITCHLOOP;
+		if ((penv->nPitchSustainBegin >= MAX_ENVPOINTS) || (penv->nPitchSustainEnd >= MAX_ENVPOINTS)) penv->dwFlags &= ~ENV_PITCHSUSTAIN;
+	}
 	// Check invalid instruments
 	while ((m_nInstruments > 0) && (!Headers[m_nInstruments]))
 		m_nInstruments--;
