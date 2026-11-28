@@ -12,6 +12,8 @@
 
 //#pragma warning(disable:4244)
 
+#pragma pack(1)
+
 typedef struct MDLSONGHEADER
 {
 	DWORD id;	// "DMDL" = 0x4C444D44
@@ -40,6 +42,8 @@ typedef struct MDLPATTERNDATA
 	CHAR name[16];
 	WORD data[1];
 } MDLPATTERNDATA;
+
+#pragma pack()
 
 
 // II block: an instrument is a 34 byte header (number, sample count,
