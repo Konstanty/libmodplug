@@ -328,7 +328,7 @@ BOOL CSoundFile::ReadMT2(LPCBYTE lpStream, DWORD dwMemLength)
 					{
 						UINT patpos = row*m_nChannels+ch;
 						cmd.note = cmd.instr = cmd.vol = cmd.pan = cmd.fxcmd = cmd.fxparam1 = cmd.fxparam2 = 0;
-						if (pos >= len - calcNumOnes(infobyte & 0x7F)) break;
+						if (pos + (UINT)calcNumOnes(infobyte & 0x7F) > len) break;
 						if (infobyte & 1) cmd.note = p[pos++];
 						if (infobyte & 2) cmd.instr = p[pos++];
 						if (infobyte & 4) cmd.vol = p[pos++];
