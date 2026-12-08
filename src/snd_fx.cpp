@@ -1653,11 +1653,17 @@ void CSoundFile::ExtendedMODCommands(UINT nChn, UINT param)
 	case 0x40:	pChn->nVibratoType = param & 0x07; break;
 	// E5x: Set FineTune
 	case 0x50:	if (m_nTickCount) break;
-				pChn->nC4Speed = S3MFineTuneTable[param];
-				if (m_nType & (MOD_TYPE_XM|MOD_TYPE_MT2))
+				if (m_nType & MOD_TYPE_XM)
+				{
+					// FT2: E5x maps 0..F to finetune -128..112 and only applies on rows with a note
+					if ((!pChn->nRowNote) || (pChn->nRowNote > NOTE_MAX)) break;
+					pChn->nFineTune = ((int)param - 8) * 16;
+				} else
+				if (m_nType & MOD_TYPE_MT2)
 					pChn->nFineTune = param*2;
 				else
 					pChn->nFineTune = MOD2XMFineTune(param);
+				pChn->nC4Speed = S3MFineTuneTable[param];
 				if (pChn->nPeriod) pChn->nPeriod = GetPeriodFromNote(pChn->nNote, pChn->nFineTune, pChn->nC4Speed);
 				break;
 	// E6x: Pattern Loop
@@ -2325,6 +2331,9 @@ UINT CSoundFile::GetPeriodFromNote(UINT note, int nFineTune, UINT nC4Speed) cons
 	{
 		if (note < 13) note = 13;
 		note -= 13;
+		// FT2 only uses the upper 5 bits of the finetune (-27 plays as -32).
+		// Applied here so the stored sample finetune keeps its full precision.
+		if (m_nType & MOD_TYPE_XM) nFineTune &= ~7;
 		if (m_dwSongFlags & SONG_LINEARSLIDES)
 		{
 			LONG l = ((NOTE_MAX - note) << 6) - (nFineTune / 2);
