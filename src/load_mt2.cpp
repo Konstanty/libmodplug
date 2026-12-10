@@ -301,13 +301,12 @@ BOOL CSoundFile::ReadMT2(LPCBYTE lpStream, DWORD dwMemLength)
 			if (!Patterns[iPat]) return TRUE;
 			MODCOMMAND *m = Patterns[iPat];
 			UINT len = wDataLen;
-			if (len <= 4) return TRUE;
 
 			if (pfh->fulFlags & 1) // Packed Patterns
 			{
 				const BYTE *p = lpStream+dwMemPos;
 				UINT pos = 0, row=0, ch=0;
-				while (pos < len - 4)
+				while (pos < len)
 				{
 					MT2COMMAND cmd;
 					UINT infobyte = p[pos++];
@@ -328,7 +327,7 @@ BOOL CSoundFile::ReadMT2(LPCBYTE lpStream, DWORD dwMemLength)
 					{
 						UINT patpos = row*m_nChannels+ch;
 						cmd.note = cmd.instr = cmd.vol = cmd.pan = cmd.fxcmd = cmd.fxparam1 = cmd.fxparam2 = 0;
-						if (pos >= len - calcNumOnes(infobyte & 0x7F)) break;
+						if (pos + (UINT)calcNumOnes(infobyte & 0x7F) > len) break;
 						if (infobyte & 1) cmd.note = p[pos++];
 						if (infobyte & 2) cmd.instr = p[pos++];
 						if (infobyte & 4) cmd.vol = p[pos++];
