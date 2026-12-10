@@ -204,13 +204,13 @@ BOOL CSoundFile::Create(LPCBYTE lpStream, DWORD dwMemLength)
 		if (pins->pSample)
 		{
 			if (pins->nLoopEnd > pins->nLength) pins->nLoopEnd = pins->nLength;
-			if (pins->nLoopStart + 3 >= pins->nLoopEnd)
+			if ((pins->nLoopStart >= pins->nLoopEnd) || (pins->nLoopEnd - pins->nLoopStart <= 3))
 			{
 				pins->nLoopStart = 0;
 				pins->nLoopEnd = 0;
 			}
 			if (pins->nSustainEnd > pins->nLength) pins->nSustainEnd = pins->nLength;
-			if (pins->nSustainStart + 3 >= pins->nSustainEnd)
+			if ((pins->nSustainStart >= pins->nSustainEnd) || (pins->nSustainEnd - pins->nSustainStart <= 3))
 			{
 				pins->nSustainStart = 0;
 				pins->nSustainEnd = 0;
