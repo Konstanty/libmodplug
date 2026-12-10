@@ -63,7 +63,7 @@ BOOL CSoundFile::ReadOKT(const BYTE *lpStream, DWORD dwMemLength)
 	 || (bswapBE32(pfh->samp) != MAGIC('S','A','M','P'))) return FALSE;
 	m_nType = MOD_TYPE_OKT;
 	m_nChannels = 4 + pfh->chnsetup[1] + pfh->chnsetup[3] + pfh->chnsetup[5] + pfh->chnsetup[7];
-	if (m_nChannels > MAX_CHANNELS) m_nChannels = MAX_CHANNELS;
+	if (m_nChannels > MAX_BASECHANNELS) m_nChannels = MAX_BASECHANNELS;
 	nsamples = bswapBE32(pfh->samplen) >> 5;
 	m_nSamples = nsamples;
 	if (m_nSamples >= MAX_SAMPLES) m_nSamples = MAX_SAMPLES-1;
