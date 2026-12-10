@@ -1488,7 +1488,7 @@ UINT CSoundFile::LoadMixPlugins(const void *pData, UINT nLen)
 		if (nPluginSize > nLen-nPos-8) break;;
 		if (READ_LE32(p+nPos) == 0x58464843)
 		{
-			for (UINT ch=0; ch<64; ch++) if (ch*4 < nPluginSize)
+			for (UINT ch=0; ch<64; ch++) if (ch*4 + 4 <= nPluginSize)
 			{
 				ChnSettings[ch].nMixPlugin = READ_LE32(p+nPos+8+ch*4);
 			}
