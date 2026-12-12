@@ -1628,24 +1628,28 @@ static int abc_getnumber(const char *p, int *number)
 
 static int abc_getexpr(const char *p, int *number)
 {
-	int i, term, total;
+	int i, term, total, paren;
 	i = 0;
-	while( isspace(static_cast<unsigned char>(p[i])) )
-		i++;
-	if( p[i] == '(' ) {
-		i += abc_getexpr(p+i+1, number);
-		while( p[i] && (p[i] != ')') )
+	total = 0;
+	paren = 0;
+	for( ;; ) {
+		while( isspace(static_cast<unsigned char>(p[i])) )
 			i++;
-		return i;
+		if( p[i] == '(' ) {
+			paren = 1;
+			i++;
+			continue;
 		}
-	i += abc_getnumber(p+i, &total);
-	while( isspace(static_cast<unsigned char>(p[i])) )
-		i++;
-	while( p[i] == '+' ) {
-		i += 1 + abc_getexpr(p+i+1, &term);
+		i += abc_getnumber(p+i, &term);
 		if ( term > INT_MAX - total ) total = INT_MAX;
 		else total += term;
 		while( isspace(static_cast<unsigned char>(p[i])) )
+			i++;
+		if( p[i] != '+' ) break;
+		i++;
+	}
+	if( paren ) {
+		while( p[i] && (p[i] != ')') )
 			i++;
 	}
 	*number = total;
