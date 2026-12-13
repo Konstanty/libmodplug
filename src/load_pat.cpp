@@ -627,7 +627,7 @@ static void pat_get_waveheader(MMFILE *mmpat, WaveHeader *hw, int layer)
 
 static int pat_readpat_attr(int pat, WaveHeader *hw, int layer)
 {
-	char fname[128];
+	char fname[2*PATH_MAX + 8];
 	unsigned long fsize;
 	MMSTREAM *mmpat;
 	pat_build_path(fname, pat);
@@ -699,7 +699,9 @@ static int pat_getopt(const char *s, const char *o, int dflt)
 	if( !s ) return dflt;
 	p = strstr(s,o);
 	if( !p ) return dflt;
-	return atoi(strchr(p,'=')+1);
+	p = strchr(p,'=');
+	if( !p ) return dflt;
+	return atoi(p+1);
 }
 
 static void pat_readpat(int pat, char *dest, int num)
@@ -708,7 +710,7 @@ static void pat_readpat(int pat, char *dest, int num)
 	static MMSTREAM *mmpat = 0;
 	static char *opt = 0;
 	int amp;
-	char fname[128];
+	char fname[2*PATH_MAX + 8];
 	WaveHeader hw;
 	if( !readlasttime ) {
 		opt=pat_build_path(fname, pat);
