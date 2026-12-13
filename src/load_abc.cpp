@@ -639,16 +639,10 @@ static int abc_interval(const char *s, const char *d)
 		else p = s;
 		switch(p[0]) {
 			case '^':
-				n = p[1];
-				i = 2;
-				break;
 			case '_':
-				n = p[1];
-				i = 2;
-				break;
 			case '=':
 				n = p[1];
-				i = 2;
+				i = n? 2: 1;
 				break;
 			default:
 				n = p[0];
