@@ -410,7 +410,7 @@ UINT CSoundFile::GetSongComments(LPSTR s, UINT len, UINT linesize)
 //----------------------------------------------------------------
 {
 	LPCSTR p = m_lpszSongComments;
-	if (!p) return 0;
+	if ((!p) || ((s) && (len < 3))) return 0;
 	UINT i = 2, ln=0;
 	if ((len) && (s)) s[0] = '\x0D';
 	if ((len > 1) && (s)) s[1] = '\x0A';
@@ -431,7 +431,7 @@ UINT CSoundFile::GetRawSongComments(LPSTR s, UINT len, UINT linesize)
 //-------------------------------------------------------------------
 {
 	LPCSTR p = m_lpszSongComments;
-	if (!p) return 0;
+	if ((!p) || ((s) && (!len))) return 0;
 	UINT i = 0, ln=0;
 	while ((*p)	&& (i < len-1))
 	{
@@ -440,7 +440,7 @@ UINT CSoundFile::GetRawSongComments(LPSTR s, UINT len, UINT linesize)
 		{
 			if (ln)
 			{
-				while (ln < linesize) { if (s) s[i] = ' '; i++; ln++; }
+				while ((ln < linesize) && (i < len-1)) { if (s) s[i] = ' '; i++; ln++; }
 				ln = 0;
 			}
 		} else
@@ -464,7 +464,7 @@ UINT CSoundFile::GetRawSongComments(LPSTR s, UINT len, UINT linesize)
 	}
 	if (ln)
 	{
-		while ((ln < linesize) && (i < len))
+		while ((ln < linesize) && (i < len-1))
 		{
 			if (s) s[i] = ' ';
 			i++;
