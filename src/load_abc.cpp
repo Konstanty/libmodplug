@@ -1492,7 +1492,7 @@ static void	abc_add_chord(const char *p, ABCHANDLE *h, ABCTRACK *tp, uint32_t tr
 	if (*p) p++;
 	switch(*p) {
 		case 'b':
-			d[chordnote]--;
+			if( d[chordnote] > 0 ) d[chordnote]--;
 			p++;
 			break;
 		case '#':
@@ -1515,7 +1515,7 @@ static void	abc_add_chord(const char *p, ABCHANDLE *h, ABCTRACK *tp, uint32_t tr
 		if (*p) p++;
 		switch(*p) {
 			case 'b':
-				d[chordbase]--;
+				if( d[chordbase] > 0 ) d[chordbase]--;
 				p++;
 				break;
 			case '#':
@@ -3394,6 +3394,7 @@ static void abc_MIDI_beatstring(ABCHANDLE *h, const char *p)
 static int abc_beat_vol(ABCHANDLE *h, int abcvol, int barpos)
 {
 	int vol;
+	if( barpos < 0 ) barpos = 0;
 	if( h->beatstring ) {
 		vol = (h->beat[2] * 9) / 10;
 		if( barpos < (int)strlen(h->beatstring) ) {
