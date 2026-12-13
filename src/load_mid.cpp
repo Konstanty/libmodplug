@@ -425,6 +425,10 @@ static MIDTRACK *mid_locate_track(MIDHANDLE *h, int mch, int pos)
 			trunused->chan = mch;
 			return trunused;
 		}
+		// no free track, reuse the last one.
+		prev->vpos = pos;
+		prev->chan = mch;
+		return prev;
 	}
 	tr = mid_new_track(h, mch, pos);
 	tr->instr  = instrno;
@@ -1561,7 +1565,7 @@ BOOL CSoundFile::ReadMID(const BYTE *lpStream, DWORD dwMemLength)
 	// ============================================================
 	// set panning positions
 	t = 0;
-	for( ttp=h->track; ttp; ttp=ttp->next ) {
+	for( ttp=h->track; ttp && t < MAX_BASECHANNELS; ttp=ttp->next ) {
 		ChnSettings[t].nPan    = modpan(ttp->balance, numchans / 2);
 		ChnSettings[t].nVolume = 64;
 		t++;
